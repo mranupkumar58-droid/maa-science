@@ -1,0 +1,3544 @@
+<!DOCTYPE html>
+<html lang="hi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maa Science Classes | Student Learning Portal</title>
+  <link rel="icon" type="image/png" href="Logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ================= THEME VARIABLES ================= */
+    :root {
+      --navy: #0B3574;
+      --navy-dark: #072452;
+      --blue-accent: #1D4ED8;
+      --bg-page: #EEF2F8;
+      --surface: #FFFFFF;
+      --surface-alt: #F1F5F9;
+      --header-bg: linear-gradient(90deg, #072452, #0B3574);
+      --header-text: #FFFFFF;
+      --header-btn-bg: rgba(255, 255, 255, 0.14);
+      --header-btn-hover: rgba(255, 255, 255, 0.24);
+      --border: #CBD5E1;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --icon-box-bg: #EFF6FF;
+      --gold: #FACC15;
+      --red: #DC2626;
+      --green-bg: #DCFCE7;
+      --green-text: #15803D;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.10);
+    }
+
+    [data-theme="dark"] {
+      --navy: #1E40AF;
+      --navy-dark: #0F172A;
+      --blue-accent: #3B82F6;
+      --bg-page: #0B1120;
+      --surface: #131C31;
+      --surface-alt: #1E293B;
+      --header-bg: linear-gradient(90deg, #090E1A, #111D38);
+      --header-text: #F8FAFC;
+      --header-btn-bg: rgba(255, 255, 255, 0.09);
+      --header-btn-hover: rgba(255, 255, 255, 0.18);
+      --border: #26334D;
+      --text-main: #F1F5F9;
+      --text-muted: #94A3B8;
+      --icon-box-bg: #1E293B;
+      --green-bg: rgba(22, 163, 74, 0.2);
+      --green-text: #4ADE80;
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* ================= TOP HEADER ================= */
+    .top-header {
+      background: var(--header-bg);
+      color: var(--header-text);
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.16);
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu-btn {
+      background: var(--header-btn-bg);
+      border: none;
+      color: var(--header-text);
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .menu-btn:hover { background: var(--header-btn-hover); }
+    .menu-btn:active { transform: scale(0.95); }
+
+    .brand-header-text { display: none; }
+
+    .class-select {
+      background: var(--header-btn-bg);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .class-select option {
+      color: #0F172A;
+      background: #FFFFFF;
+    }
+
+    .header-search { display: none; }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .auth-header-btn {
+      background: var(--gold);
+      color: #0F172A;
+      border: none;
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.15s, opacity 0.2s;
+    }
+
+    .auth-header-btn:hover { opacity: 0.92; }
+    .auth-header-btn:active { transform: scale(0.96); }
+
+    .auth-header-btn.logged-in {
+      background: var(--green-bg);
+      color: var(--green-text);
+      border: 1px solid currentColor;
+    }
+
+    .icon-btn {
+      background: var(--header-btn-bg);
+      border: none;
+      color: var(--header-text);
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .icon-btn:hover { background: var(--header-btn-hover); }
+    .icon-btn:active { transform: scale(0.95); }
+
+    .notif-dot {
+      position: absolute;
+      top: 7px;
+      right: 8px;
+      width: 7px;
+      height: 7px;
+      background: #EF4444;
+      border-radius: 50%;
+    }
+
+    /* ================= SLIDE DRAWER ================= */
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.55);
+      backdrop-filter: blur(2px);
+      display: none;
+      z-index: 50;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 288px;
+      height: 100%;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      z-index: 60;
+      transform: translateX(-100%);
+      transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+      box-shadow: 8px 0 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .drawer.open { transform: translateX(0); }
+
+    .drawer-top {
+      background: linear-gradient(135deg, #072452, #0B3574);
+      color: #FFFFFF;
+      padding: 20px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .drawer-top h3 { font-size: 16.5px; font-weight: 700; line-height: 1.25; }
+    .drawer-top p { font-size: 11.5px; opacity: 0.88; margin-top: 3px; }
+
+    .drawer-close {
+      background: rgba(255, 255, 255, 0.16);
+      border: none;
+      color: #FFFFFF;
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      font-size: 16px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .drawer-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .drawer-section-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 10px 10px 5px;
+      letter-spacing: 0.5px;
+    }
+
+    .drawer-menu { list-style: none; }
+
+    .drawer-menu li {
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 3px;
+      line-height: 1.3;
+      transition: background 0.15s;
+    }
+
+    .drawer-menu li .m-icon {
+      width: 22px;
+      height: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .drawer-menu li:hover { background: var(--surface-alt); }
+
+    .drawer-bottom-account {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .drawer-login-tile {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .drawer-login-tile:hover { border-color: var(--blue-accent); }
+
+    .drawer-footer {
+      padding: 12px 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .theme-switch-pill {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* ================= CONTENT CONTAINER ================= */
+    .content-area {
+      flex: 1;
+      padding: 14px 14px 82px;
+      width: 100%;
+      max-width: 1260px;
+      margin: 0 auto;
+    }
+
+    .greeting-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .greeting {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    /* ================= HERO / BANNER ================= */
+    .hero-section { margin-bottom: 16px; }
+
+    .banner-card {
+      background: linear-gradient(135deg, #1E130C 0%, #3E1C0E 55%, #652514 100%);
+      border-radius: 12px;
+      padding: 14px;
+      color: #FFFFFF;
+      position: relative;
+      overflow: hidden;
+      min-height: 215px;
+      box-shadow: var(--shadow-md);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .banner-card:hover { transform: translateY(-2px); }
+
+    .banner-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .exam-badge {
+      background: var(--gold);
+      color: #7F1D1D;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .batch-box { text-align: right; }
+    .batch-name { font-size: 16px; font-weight: 800; line-height: 1.1; }
+
+    .medium-pill {
+      background: var(--red);
+      font-size: 9px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      display: inline-block;
+      margin-top: 2px;
+    }
+
+    .stream-pill {
+      background: #FFFFFF;
+      color: #0F172A;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 2px 14px;
+      border-radius: 999px;
+      display: inline-block;
+      margin-top: 6px;
+    }
+
+    .banner-sub {
+      font-size: 9px;
+      color: #FDE047;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      margin-top: 4px;
+    }
+
+    .crash-title {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--gold);
+      line-height: 1.15;
+      margin: 2px 0 6px;
+      text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.55);
+    }
+
+    .subjects-strip {
+      background: #B91C1C;
+      font-size: 9px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+
+    .banner-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .features-box {
+      background: #FFFFFF;
+      color: #0F172A;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 9.5px;
+      font-weight: 600;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 10px;
+      flex: 1;
+    }
+
+    .price-tag {
+      background: #FEF08A;
+      color: #B91C1C;
+      border: 1.5px solid var(--red);
+      border-radius: 8px;
+      padding: 6px 10px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 14px;
+      line-height: 1.15;
+    }
+
+    .price-tag span {
+      display: block;
+      font-size: 9.5px;
+      color: #1E293B;
+      text-decoration: line-through;
+    }
+
+    .helpline-bar {
+      background: var(--red);
+      font-size: 10px;
+      font-weight: 600;
+      text-align: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-top: 8px;
+    }
+
+    .slider-dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #94A3B8;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .dot.active {
+      background: #F59E0B;
+      width: 16px;
+      border-radius: 999px;
+    }
+
+    .desktop-side-widgets { display: none; }
+
+    /* ================= CATEGORY GRID (3x3 ON MOBILE) ================= */
+    .section-heading { display: none; }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .grid-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 8px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      min-height: 112px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.25s ease;
+    }
+
+    .grid-card:active { transform: scale(0.96); }
+
+    .grid-icon {
+      width: 46px;
+      height: 46px;
+      margin-bottom: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+    }
+
+    .grid-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+
+    .grid-sub { display: none; }
+
+    /* ================= SUB-SCREEN VIEW ================= */
+    .sub-screen {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .sub-screen.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .sub-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      background: var(--surface);
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .back-btn {
+      background: var(--navy);
+      color: #FFFFFF;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .sub-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* ================= NCERT EXPLORER STYLES ================= */
+    .ncert-breadcrumb-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 12.5px;
+    }
+
+    .ncert-path {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .ncert-path span.current {
+      color: var(--blue-accent);
+      font-weight: 700;
+    }
+
+    .step-back-btn {
+      background: var(--surface-alt);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .step-back-btn:hover { border-color: var(--blue-accent); }
+
+    .ncert-class-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .ncert-class-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .ncert-class-box:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--blue-accent);
+    }
+
+    .ncert-class-badge {
+      display: inline-block;
+      background: var(--icon-box-bg);
+      color: var(--blue-accent);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+
+    .ncert-class-box h4 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .ncert-class-box p {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .ncert-arrow-pill {
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .ncert-subject-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .ncert-subject-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 16px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .ncert-subject-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--blue-accent);
+    }
+
+    .ncert-subject-card h4 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .ncert-subject-card p {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .chapter-list-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .chapter-row-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .chapter-num-tag {
+      display: inline-block;
+      background: var(--green-bg);
+      color: var(--green-text);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 5px;
+      margin-bottom: 4px;
+    }
+
+    .chapter-row-card h4 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .chapter-row-card p {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .view-pdf-btn {
+      background: var(--navy);
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.2s;
+    }
+
+    .view-pdf-btn:hover { background: var(--blue-accent); }
+
+    /* ================= NOTIFICATION CARDS WITH POSTER IMAGE ================= */
+    .notif-feed-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .notif-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .notif-poster-img {
+      width: 100%;
+      max-height: 240px;
+      object-fit: cover;
+      display: block;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .notif-card-body { padding: 14px 16px; }
+
+    .notif-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .notif-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .notif-badge {
+      background: var(--icon-box-bg);
+      color: var(--blue-accent);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .notif-class-badge {
+      background: var(--green-bg);
+      color: var(--green-text);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .notif-date {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .notif-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .notif-msg {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* ================= CLASS FILTER BAR ================= */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+    }
+
+    .filter-chip {
+      background: var(--surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s;
+    }
+
+    .filter-chip:hover {
+      border-color: var(--blue-accent);
+      color: var(--text-main);
+    }
+
+    .filter-chip.active {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    /* ================= PAID COURSE POSTER CARDS ================= */
+    .courses-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .course-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .course-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--blue-accent);
+    }
+
+    .poster-box {
+      position: relative;
+      width: 100%;
+      height: 192px;
+      background: linear-gradient(135deg, #0B3574, #1E40AF);
+      overflow: hidden;
+    }
+
+    .poster-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .poster-placeholder {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      padding: 16px 18px;
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .poster-placeholder::after {
+      content: "";
+      position: absolute;
+      right: -28px;
+      bottom: -28px;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+
+    .poster-placeholder .p-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .p-class-tag {
+      background: var(--gold);
+      color: #0F172A;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .p-medium-tag {
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .p-center {
+      position: relative;
+      z-index: 1;
+    }
+
+    .poster-placeholder h3 {
+      font-size: 19.5px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 5px;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    .poster-placeholder p {
+      font-size: 11.5px;
+      opacity: 0.92;
+      font-weight: 500;
+    }
+
+    .p-strip {
+      position: relative;
+      z-index: 1;
+      display: inline-block;
+      align-self: flex-start;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(4px);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .course-body {
+      padding: 16px 18px 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .course-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .class-pill {
+      background: var(--icon-box-bg);
+      color: var(--blue-accent);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .offer-badge {
+      background: var(--green-bg);
+      color: var(--green-text);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .course-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+
+    .course-features {
+      list-style: none;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .course-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      margin-bottom: 6px;
+      line-height: 1.4;
+    }
+
+    .course-features li span.check-dot {
+      color: var(--green-text);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .course-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .price-block {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .offer-price {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .mrp-price {
+      font-size: 13px;
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .offer-note {
+      font-size: 11px;
+      color: var(--green-text);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .buy-btn {
+      background: var(--navy);
+      color: #FFFFFF;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .buy-btn:hover {
+      background: var(--blue-accent);
+      transform: translateY(-1px);
+    }
+
+    .buy-btn.enrolled {
+      background: var(--green-bg);
+      color: var(--green-text);
+      border: 1px solid currentColor;
+    }
+    /* ================= AUTH & CHECKOUT MODALS ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.65);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 80;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 410px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+      animation: fadeIn 0.2s ease;
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-top h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .modal-close {
+      background: var(--surface-alt);
+      border: none;
+      color: var(--text-main);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface-alt);
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      gap: 4px;
+    }
+
+    .auth-tab {
+      background: none;
+      border: none;
+      padding: 8px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .auth-tab.active {
+      background: var(--surface);
+      color: var(--text-main);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-group { margin-bottom: 12px; }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 5px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-main);
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    .form-control:focus { border-color: var(--blue-accent); }
+
+    .submit-full-btn {
+      width: 100%;
+      background: var(--navy);
+      color: #FFFFFF;
+      border: none;
+      padding: 11px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+
+    .submit-full-btn:hover { background: var(--blue-accent); }
+
+    .checkout-summary {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .checkout-summary h4 {
+      font-size: 14.5px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .checkout-summary p {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .checkout-price-line {
+      margin-top: 8px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--green-text);
+    }
+
+    .status-msg {
+      margin-top: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--green-text);
+      min-height: 18px;
+    }
+
+    /* Standard List Cards */
+    .items-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .item-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .item-info h4 { font-size: 14px; font-weight: 600; color: var(--text-main); }
+    .item-info p { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+
+    .action-pill {
+      background: var(--navy);
+      color: #FFFFFF;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* ================= MOBILE BOTTOM NAVIGATION ================= */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      height: 60px;
+      z-index: 30;
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .nav-item {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      color: var(--text-muted);
+      font-size: 10.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-item.active { color: var(--blue-accent); }
+
+    /* ================= LAPTOP & DESKTOP VIEW ================= */
+    @media (min-width: 900px) {
+      .bottom-nav { display: none; }
+      .top-header { padding: 13px 28px; }
+
+      .brand-header-text {
+        display: block;
+        font-size: 17px;
+        font-weight: 700;
+      }
+
+      .header-search {
+        display: block;
+        width: 320px;
+      }
+
+      .header-search input {
+        width: 100%;
+        padding: 8px 14px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        background: rgba(255, 255, 255, 0.14);
+        color: #FFFFFF;
+        font-size: 13px;
+        outline: none;
+      }
+
+      .header-search input::placeholder { color: rgba(255, 255, 255, 0.72); }
+
+      .content-area { padding: 24px 28px 40px; }
+
+      .greeting { font-size: 21px; }
+
+      .hero-section {
+        display: grid;
+        grid-template-columns: 1.65fr 1fr;
+        gap: 18px;
+        align-items: stretch;
+        margin-bottom: 24px;
+      }
+
+      .banner-card {
+        padding: 20px 22px;
+        min-height: 270px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .crash-title { font-size: 32px; }
+      .features-box { font-size: 11px; padding: 9px 12px; }
+
+      .desktop-side-widgets {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .widget-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 16px;
+        box-shadow: var(--shadow-sm);
+        flex: 1;
+      }
+
+      .widget-card h4 {
+        font-size: 13.5px;
+        font-weight: 700;
+        color: var(--blue-accent);
+        margin-bottom: 8px;
+      }
+
+      .widget-list { list-style: none; font-size: 12.5px; color: var(--text-muted); }
+
+      .widget-list li {
+        padding: 6px 0;
+        border-bottom: 1px dashed var(--border);
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .widget-list li strong { color: var(--text-main); white-space: nowrap; }
+      .widget-list li:last-child { border-bottom: none; }
+
+      .section-heading {
+        display: block;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 14px;
+      }
+
+      .category-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+
+      .grid-card {
+        flex-direction: row;
+        justify-content: flex-start;
+        text-align: left;
+        padding: 18px 20px;
+        gap: 16px;
+        min-height: 92px;
+      }
+
+      .grid-card:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow-md);
+        border-color: var(--blue-accent);
+      }
+
+      .grid-icon {
+        margin-bottom: 0;
+        width: 52px;
+        height: 52px;
+        background: var(--icon-box-bg);
+        flex-shrink: 0;
+      }
+
+      .grid-label { font-size: 15px; }
+      .grid-label br { display: none; }
+
+      .grid-sub {
+        display: block;
+        font-size: 12px;
+        color: var(--text-muted);
+        margin-top: 2px;
+      }
+
+      .ncert-class-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+
+      .ncert-subject-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+
+      .notif-feed-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+
+      .courses-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+
+      .items-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+    }
+    /* ================= SOCIAL LINKS GRID ================= */
+    .social-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .social-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .social-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--blue-accent);
+    }
+
+    .social-left {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+    }
+
+    .social-logo-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .social-meta h4 {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .social-meta p {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .join-link-btn {
+      background: var(--navy);
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+
+    .join-link-btn:hover { background: var(--blue-accent); }
+
+    @media (min-width: 900px) {
+      .social-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+    }
+    /* ================= ENROLLED COURSE DASHBOARD ================= */
+    .course-hub-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--green-text);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .course-hub-banner h3 {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .course-hub-banner p {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .course-tabs-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+      scrollbar-width: none;
+    }
+
+    .course-tabs-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .course-tab-btn {
+      background: var(--surface);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .course-tab-btn.active {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    .routine-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .routine-card h4 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    .routine-img-box {
+      width: 100%;
+      max-height: 440px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--icon-box-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .routine-img-box img {
+      width: 100%;
+      height: auto;
+      max-height: 440px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .routine-placeholder {
+      padding: 28px 18px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .whatsapp-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .whatsapp-box h4 {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .whatsapp-box p {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .whatsapp-join-btn {
+      background: #16A34A;
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s;
+    }
+
+    .whatsapp-join-btn:hover {
+      background: #15803D;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= SLIDE DRAWER ================= -->
+  <div id="drawerOverlay" class="drawer-overlay" onclick="toggleDrawer(false)"></div>
+  <aside id="sideDrawer" class="drawer">
+    <div class="drawer-top">
+      <div>
+        <h3>Maa Science Classes</h3>
+        <p id="drawerStudentSub">Mashrak • Classes 9th – 12th</p>
+      </div>
+      <button class="drawer-close" onclick="toggleDrawer(false)" aria-label="Close Menu">✕</button>
+    </div>
+
+    <div class="drawer-scroll">
+      <div class="drawer-section-label">Student Portal</div>
+      <ul class="drawer-menu">
+        <li onclick="openHome(); toggleDrawer(false);"><span class="m-icon">🏠</span><span>Dashboard Home</span></li>
+        <li onclick="openSection('Paid Course'); toggleDrawer(false);"><span class="m-icon">🎓</span><span>Paid Courses &amp; Offers</span></li>
+        <li onclick="openSection('Notifications'); toggleDrawer(false);"><span class="m-icon">🔔</span><span>Notices &amp; Updates</span></li>
+      </ul>
+
+      <div class="drawer-section-label">Study Material</div>
+      <ul class="drawer-menu">
+        <li onclick="openSection('Free Courses'); toggleDrawer(false);"><span class="m-icon">▶️</span><span>Free Video Lectures</span></li>
+        <li onclick="openSection('Free Notes'); toggleDrawer(false);"><span class="m-icon">📄</span><span>Chapter-Wise Notes</span></li>
+        <li onclick="openSection('NCERT Book'); toggleDrawer(false);"><span class="m-icon">📕</span><span>NCERT Books</span></li>
+      </ul>
+
+      <div class="drawer-section-label">Practice &amp; Schedule</div>
+      <ul class="drawer-menu">
+        <li onclick="openSection('Free Test'); toggleDrawer(false);"><span class="m-icon">📝</span><span>Online Test Series</span></li>
+        <li onclick="openSection('Book Test'); toggleDrawer(false);"><span class="m-icon">📊</span><span>Book Test &amp; Results</span></li>
+        <li onclick="openSection('Class Timetable'); toggleDrawer(false);"><span class="m-icon">⏰</span><span>Class Timetable</span></li>
+        <li onclick="openSection('Social Links'); toggleDrawer(false);"><span class="m-icon">🔗</span><span>Official Links</span></li>
+      </ul>
+
+      <div class="drawer-bottom-account">
+        <div class="drawer-section-label" style="padding-top:2px;">Student Account</div>
+        <div id="drawerLoginTile" class="drawer-login-tile" onclick="handleDrawerAccountClick()">
+          <span id="drawerAuthLabel">🔐 Student Login / Sign Up</span>
+          <span>›</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="drawer-footer">
+      <span>Appearance</span>
+      <button id="drawerThemeBtn" class="theme-switch-pill" onclick="toggleTheme()">🌙 Dark Mode</button>
+    </div>
+  </aside>
+
+  <!-- ================= TOP HEADER BAR ================= -->
+  <header class="top-header">
+    <div class="header-left">
+      <button class="menu-btn" onclick="toggleDrawer(true)" aria-label="Open Menu" title="Menu">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+
+      <div class="brand-header-text">Maa Science Classes</div>
+
+      <select id="classSelect" class="class-select" onchange="updateClassLabel()">
+        <option value="12th" selected>12th ▾</option>
+        <option value="11th">11th ▾</option>
+        <option value="10th">10th ▾</option>
+        <option value="9th">9th ▾</option>
+      </select>
+    </div>
+
+    <div class="header-search">
+      <input type="text" placeholder="Search notes, batches, tests..." onkeyup="quickSearch(this.value)" />
+    </div>
+
+    <div class="header-right">
+      <button id="headerAuthBtn" class="auth-header-btn" onclick="handleHeaderAuthClick()">Login</button>
+
+      <button id="themeToggleBtn" class="icon-btn" onclick="toggleTheme()" title="Switch Dark / Light Mode">
+        <svg id="themeIcon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+
+      <button class="icon-btn" onclick="openSection('Notifications')" title="Notifications">
+        <span class="notif-dot"></span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ================= MAIN BODY ================= -->
+  <main class="content-area">
+
+    <!-- HOME VIEW -->
+    <div id="homeView">
+      <div class="greeting-row">
+        <div class="greeting">
+          <span id="greetingUser">Hello, Mr Anup Kumar</span>
+          <small id="greetingSub" style="display:block; font-size:12px; font-weight:400; color:var(--text-muted);">Welcome back to Maa Science Classes</small>
+        </div>
+      </div>
+
+      <!-- HERO SECTION -->
+      <div class="hero-section">
+        <div>
+          <div id="bannerCard" class="banner-card" onclick="openSection('Paid Course')">
+            <div class="banner-top">
+              <span class="exam-badge" id="bannerExam">बिहार इंटर परीक्षा-2027</span>
+              <div class="batch-box">
+                <div class="batch-name" id="bannerBatch">मंजिल बैच</div>
+                <span class="medium-pill">HINDI &amp; ENGLISH MEDIUM</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="stream-pill" id="bannerClassTag">SCIENCE (12th)</div>
+              <div class="banner-sub">BIHAR'S MOST RESULT PRODUCING BATCH</div>
+              <div class="crash-title" id="bannerMainTitle">क्रैश कोर्स</div>
+              <div class="subjects-strip">PHYSICS, CHEMISTRY, MATH, BIOLOGY, HINDI &amp; ENGLISH</div>
+            </div>
+
+            <div>
+              <div class="banner-bottom">
+                <div class="features-box">
+                  <div>✔ Live + Recorded Class</div>
+                  <div>✔ Question Bank Solution</div>
+                  <div>✔ Chapter Wise Notes</div>
+                  <div>✔ Model Paper Solution</div>
+                  <div>✔ Weekly Test Series</div>
+                  <div>✔ Guess Questions</div>
+                </div>
+                <div class="price-tag">
+                  <span>FEE: ₹999/-</span>
+                  ₹499/-
+                </div>
+              </div>
+              <div class="helpline-bar">📞 Helpline: Maa Science Classes • Mashrak</div>
+            </div>
+          </div>
+
+          <div class="slider-dots">
+            <span class="dot active" onclick="setSlide(0)"></span>
+            <span class="dot" onclick="setSlide(1)"></span>
+            <span class="dot" onclick="setSlide(2)"></span>
+            <span class="dot" onclick="setSlide(3)"></span>
+          </div>
+        </div>
+
+        <div class="desktop-side-widgets">
+          <div class="widget-card">
+            <h4>📢 Latest Notice Board</h4>
+            <ul class="widget-list" id="desktopNoticeList"></ul>
+          </div>
+
+          <div class="widget-card">
+            <h4>📅 Today's Class Schedule</h4>
+            <ul class="widget-list">
+              <li><span>Physics — Electrostatics</span><strong>07:00 AM</strong></li>
+              <li><span>Chemistry — Solutions</span><strong>08:00 AM</strong></li>
+              <li><span>Mathematics — Calculus</span><strong>09:00 AM</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-heading">Explore Study Sections</div>
+
+      <!-- 9 CATEGORY CARDS -->
+      <div class="category-grid" id="categoryGrid">
+        <div class="grid-card" onclick="openSection('Paid Course')">
+          <div class="grid-icon">
+            <svg width="36" height="36" viewBox="0 0 48 48">
+              <rect x="6" y="10" width="36" height="24" rx="3" fill="#2563EB"/>
+              <rect x="10" y="14" width="28" height="16" fill="#DBEAFE"/>
+              <circle cx="20" cy="21" r="4" fill="#F97316"/>
+              <path d="M14 29c1-4 11-4 12 0" fill="#1E3A8A"/>
+              <rect x="18" y="34" width="12" height="4" fill="#64748B"/>
+            </svg>
+          </div>
+          <div>
+            <div class="grid-label">Paid Course</div>
+            <div class="grid-sub">Class 9th–12th Batches &amp; Offers</div>
+          </div>
+        </div>
+
+        <div class="grid-card" onclick="openSection('Free Courses')">
+          <div class="grid-icon">
+            <svg width="36" height="36" viewBox="0 0 48 48">
+              <rect x="8" y="14" width="32" height="20" rx="3" fill="#0EA5E9"/>
+              <rect x="12" y="17" width="24" height="14" fill="#FFFFFF"/>
+              <path d="M16 12h16v12H16z" fill="#F59E0B" opacity="0.85"/>
+              <rect x="4" y="34" width="40" height="4" rx="2" fill="#475569"/>
+            </svg>
+          </div>
+          <div>
+            <div class="grid-label">Free<br>Courses</div>
+            <div class="grid-sub">Demo Classes &amp; Revision Videos</div>
+          </div>
+        </div>
+
+        <div class="grid-card" onclick="openSection('NCERT Book')">
+          <div class="grid-icon">
+            <svg width="36" height="36" viewBox="0 0 48 48">
+              <path d="M8 12l16 4v22L8 34V12z" fill="#EF4444"/>
+              <path d="M40 12l-16 4v22l16-4V12z" fill="#F87171"/>
+              <path d="M12 17l9 2M12 22l9 2M27 19l9-2M27 24l9-2" stroke="#FFFFFF" stroke-width="2"/>
+            </svg>
+          </div>
+          <div>
+            <div class="grid-label">NCERT Book</div>
+            <div class="grid-sub">Class 9–12 Subjects &amp; Chapter PDFs</div>
+          </div>
+        </div>
+
+        <div class="grid-card" onclick="openSection('Book Test')">
+          <div class="grid-icon">
+            <svg width="36" height="36" viewBox="0 0 48 48">
+              <rect x="10" y="8" width="28" height="32" rx="3" fill="#E2E8F0" stroke="#94A3B8" stroke-width="2"/>
+              <rect x="14" y="13" width="8" height="14" fill="#2563EB"/>
+              <line x1="25" y1="15" x2="34" y2="15" stroke="#3B82F6" stroke-width="2.5"/>
+              <line x1="25" y1="20" x2="34" y2="20" stroke="#3B82F6" stroke-width="2.5"/>
+              <line x1="25" y1="25" x2="34" y2="25" stroke="#3B82F6" stroke-width="2.5"/>
+              <line x1="14" y1="32" x2="34" y2="32" stroke="#3B82F6" stroke-width="2.5"/>
+            </svg>
+          </div>
+          <div>
+            <div class="grid-label">Book Test</div>
+            <div class="grid-sub">Chapter-Wise Objective Practice</div>
+          </div>
+        </div>
+
+        <div class="grid-card" onclick="openSection('Books')">
+          <div class="grid-icon">
+            <svg width="36" height="36" viewBox="0 0 48 48">
+              <rect x="14" y="10" width="22" height="15" rx="2" fill="#EC4899"/>
+              <polygon points="23,14 23,21 29,17.5" fill="#FFFFFF"/>
+              <path d="M10 28h28l-4 8H10z" fill="#10B981"/>
+              <path d="M10 34h26v3H10z" fill="#3B82F6"/>
+            </svg>
+          </div>
+          <div>
+            <div class="grid-label">Books</div>
+            <div class="grid-sub">Question Banks &amp; Model Papers</div>
+          </div>
+        </div>
+
+        <div class="grid-card" onclick="openSection('Free Notes')">
+          <div class="grid-icon">
+            <svg width="36" height="36" viewBox="0 0 48 48">
+              <circle cx="24" cy="24" r="18" fill="#16A34A"/>
+              <text x="24" y="28" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">FREE</text>
+            </svg>
+          </div>
+          <div>
+            <div class="grid-label">Free Notes</div>
+            <div class="grid-sub">Handwritten &amp; Typed PDF Notes</div>
+          </div>
+        </div>
+
+        <div class="grid-card" onclick="openSection('Free Test')">
+          <div class="grid-icon">
+            <svg width="36" height="36" viewBox="0 0 48 48">
+              <circle cx="24" cy="24" r="17" fill="#3B82F6"/>
+              <rect x="16" y="13" width="16" height="22" rx="2" fill="#FFFFFF"/>
+              <line x1="19" y1="18" x2="29" y2="18" stroke="#EF4444" stroke-width="2"/>
+              <line x1="19" y1="23" x2="29" y2="23" stroke="#94A3B8" stroke-width="2"/>
+              <line x1="19" y1="28" x2="26" y2="28" stroke="#94A3B8" stroke-width="2"/>
+            </svg>
+          </div>
+          <div>
+            <div class="grid-label">Free Test</div>
+            <div class="grid-sub">Sunday Weekly Tests &amp; Results</div>
+          </div>
+        </div>
+
+        <div class="grid-card" onclick="openSection('Class Timetable')">
+          <div class="grid-icon">
+            <svg width="36" height="36" viewBox="0 0 48 48">
+              <rect x="8" y="12" width="28" height="24" rx="3" fill="#FACC15"/>
+              <rect x="8" y="12" width="28" height="6" rx="2" fill="#EAB308"/>
+              <circle cx="33" cy="31" r="8" fill="#F59E0B" stroke="#FFFFFF" stroke-width="2"/>
+              <path d="M33 27v4l3 2" stroke="#FFFFFF" stroke-width="2" fill="none"/>
+            </svg>
+          </div>
+          <div>
+            <div class="grid-label">Class<br>Timetable</div>
+            <div class="grid-sub">Batch Timings &amp; Subject Routine</div>
+          </div>
+        </div>
+
+        <div class="grid-card" onclick="openSection('Social Links')">
+          <div class="grid-icon">
+            <svg width="36" height="36" viewBox="0 0 48 48">
+              <path d="M18 28l-3 3a5 5 0 0 0 7 7l3-3M30 20l3-3a5 5 0 0 0-7-7l-3 3" stroke="#93C5FD" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <line x1="20" y1="28" x2="28" y2="20" stroke="#60A5FA" stroke-width="3.5" stroke-linecap="round"/>
+              <polygon points="27,26 37,30 32,32 30,37" fill="#5B21B6"/>
+            </svg>
+          </div>
+          <div>
+            <div class="grid-label">Social Links</div>
+            <div class="grid-sub">Website, YouTube &amp; Helpline</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUB-SCREEN VIEW -->
+    <div id="subView" class="sub-screen">
+      <div class="sub-header">
+        <button class="back-btn" onclick="openHome()">← Back</button>
+        <div id="subTitle" class="sub-title">Section</div>
+      </div>
+
+      <!-- Paid Course Filter Bar -->
+      <div id="paidFilterBar" class="filter-bar" style="display:none;">
+        <button class="filter-chip active" data-class="all" onclick="filterPaidCourses('all')">All Classes</button>
+        <button class="filter-chip" data-class="9" onclick="filterPaidCourses('9')">Class 9</button>
+        <button class="filter-chip" data-class="10" onclick="filterPaidCourses('10')">Class 10</button>
+        <button class="filter-chip" data-class="11" onclick="filterPaidCourses('11')">Class 11</button>
+        <button class="filter-chip" data-class="12" onclick="filterPaidCourses('12')">Class 12</button>
+        <button class="filter-chip" data-class="my" onclick="filterPaidCourses('my')">My Courses</button>
+      </div>
+
+      <!-- NCERT Top Class Filter Bar -->
+      <div id="ncertFilterBar" class="filter-bar" style="display:none;">
+        <button class="filter-chip active" data-ncert-class="all" onclick="filterNcertClasses('all')">All Classes</button>
+        <button class="filter-chip" data-ncert-class="9" onclick="filterNcertClasses('9')">Class 9</button>
+        <button class="filter-chip" data-ncert-class="10" onclick="filterNcertClasses('10')">Class 10</button>
+        <button class="filter-chip" data-ncert-class="11" onclick="filterNcertClasses('11')">Class 11</button>
+        <button class="filter-chip" data-ncert-class="12" onclick="filterNcertClasses('12')">Class 12</button>
+      </div>
+
+      <div id="subContent"></div>
+    </div>
+
+  </main>
+
+  <!-- ================= STUDENT LOGIN / SIGN UP MODAL ================= -->
+  <div id="authModal" class="modal-backdrop" onclick="closeAuthModalOnBackdrop(event)">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3>Student Account</h3>
+        <button class="modal-close" onclick="closeAuthModal()">✕</button>
+      </div>
+
+      <div class="auth-tabs">
+        <button id="tabLoginBtn" class="auth-tab active" onclick="switchAuthTab('login')">Login</button>
+        <button id="tabSignupBtn" class="auth-tab" onclick="switchAuthTab('signup')">New Student Sign Up</button>
+      </div>
+
+      <form id="authForm" onsubmit="handleAuthSubmit(event)">
+        <div id="nameFieldGroup" class="form-group" style="display:none;">
+          <label for="authName">Full Name</label>
+          <input type="text" id="authName" class="form-control" placeholder="Apna poora naam likhein" />
+        </div>
+
+        <div class="form-group">
+          <label for="authIdentifier">Email ya Phone Number</label>
+          <input type="text" id="authIdentifier" class="form-control" placeholder="example@gmail.com ya 9876543210" required />
+        </div>
+
+        <div class="form-group">
+          <label for="authPassword">Password</label>
+          <input type="password" id="authPassword" class="form-control" placeholder="Kam se kam 6 characters" minlength="6" required />
+        </div>
+
+        <button type="submit" id="authSubmitBtn" class="submit-full-btn">Login &amp; Continue</button>
+        <div id="authStatusMsg" class="status-msg"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= COURSE PURCHASE CHECKOUT MODAL ================= -->
+  <div id="checkoutModal" class="modal-backdrop" onclick="closeCheckoutModalOnBackdrop(event)">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3>Course Enrollment</h3>
+        <button class="modal-close" onclick="closeCheckoutModal()">✕</button>
+      </div>
+
+      <div id="checkoutCourseBox" class="checkout-summary"></div>
+
+      <div class="form-group">
+        <label for="paymentMode">Payment Method</label>
+        <select id="paymentMode" class="form-control">
+          <option value="UPI (GPay / PhonePe / Paytm)">UPI (GPay / PhonePe / Paytm)</option>
+          <option value="Debit / Credit Card">Debit / Credit Card</option>
+          <option value="Net Banking">Net Banking</option>
+        </select>
+      </div>
+
+      <button class="submit-full-btn" onclick="confirmCoursePurchase()">Confirm &amp; Enroll Now</button>
+      <div id="checkoutStatusMsg" class="status-msg"></div>
+    </div>
+  </div>
+
+  <!-- ================= MOBILE BOTTOM BAR ================= -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" id="navHome" onclick="openHome()">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 3L2 12h3v8h5v-6h4v6h5v-8h3L12 3z"/>
+      </svg>
+      <span>Home</span>
+    </button>
+
+    <button class="nav-item" id="navCourses" onclick="openSection('Paid Course')">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="4" y="4" width="4" height="16" rx="1"/>
+        <rect x="10" y="4" width="4" height="16" rx="1"/>
+        <rect x="16" y="4" width="4" height="16" rx="1"/>
+      </svg>
+      <span>Courses</span>
+    </button>
+
+    <button class="nav-item" id="navChat" onclick="openSection('Notifications')">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+      </svg>
+      <span>Notices</span>
+    </button>
+
+    <button class="nav-item" id="navHelp" onclick="openSection('Help & Support')">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+        <line x1="12" y1="17" x2="12.01" y2="17"/>
+      </svg>
+      <span>Help</span>
+    </button>
+  </nav>
+
+  <script>
+    /* ================= DARK / LIGHT MODE ================= */
+    const moonSVG = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>`;
+    const sunSVG = `<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>`;
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      try {
+        localStorage.setItem("msc_theme", theme);
+      } catch (e) {}
+      const icon = document.getElementById("themeIcon");
+      const drawerBtn = document.getElementById("drawerThemeBtn");
+      if (icon) {
+        icon.innerHTML = theme === "dark" ? sunSVG : moonSVG;
+      }
+      if (drawerBtn) {
+        drawerBtn.innerText = theme === "dark" ? "☀️ Light Mode" : "🌙 Dark Mode";
+      }
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute("data-theme");
+      applyTheme(current === "dark" ? "light" : "dark");
+    }
+
+    let savedTheme = "light";
+    try {
+      savedTheme = localStorage.getItem("msc_theme") || "light";
+    } catch (e) {}
+    applyTheme(savedTheme);
+
+    /* ================= ADMIN NOTIFICATIONS + POSTER DATA ================= */
+    const adminNotifications = [
+      {
+        id: "n-1",
+        title: "Sunday Weekly Test (PCM / PCB)",
+        className: "Class 12th",
+        tag: "Test Alert",
+        message: "Sunday subah 8:00 AM se Objective + Subjective test hoga. Time par pahunchein.",
+        poster: "",
+        date: "28 Nov 2026"
+      },
+      {
+        id: "n-2",
+        title: "Physics Chapter-1 Notes Uploaded",
+        className: "Class 12th",
+        tag: "New",
+        message: "Electrostatics ke short notes aur important formula sheet study section me add kar diye gaye hain.",
+        poster: "",
+        date: "27 Nov 2026"
+      }
+    ];
+
+    let customAdminNotices = [];
+    try {
+      customAdminNotices = JSON.parse(localStorage.getItem("msc_custom_notices") || "[]");
+    } catch (e) {
+      customAdminNotices = [];
+    }
+
+    function getAllNotifications() {
+      return [...customAdminNotices, ...adminNotifications];
+    }
+
+    window.addAdminNotice = function(noticeObj) {
+      if (!noticeObj || !noticeObj.title || !noticeObj.message) return;
+      const entry = {
+        id: "adm-" + Date.now(),
+        title: noticeObj.title,
+        className: noticeObj.className || "All Classes",
+        tag: noticeObj.tag || "Notice",
+        message: noticeObj.message,
+        poster: noticeObj.poster || "",
+        date: noticeObj.date || new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })
+      };
+      customAdminNotices.unshift(entry);
+      try {
+        localStorage.setItem("msc_custom_notices", JSON.stringify(customAdminNotices));
+      } catch (e) {}
+      renderDesktopNoticeBoard();
+      if (
+        document.getElementById("subView").classList.contains("active") &&
+        document.getElementById("subTitle").innerText === "Notifications"
+      ) {
+        renderNotificationsFeed();
+      }
+      return entry;
+    };
+
+    function renderDesktopNoticeBoard() {
+      const ul = document.getElementById("desktopNoticeList");
+      if (!ul) return;
+      const list = getAllNotifications().slice(0, 3);
+      ul.innerHTML = list.map(n => `
+        <li style="cursor:pointer;" onclick="openSection('Notifications')">
+          <span>${n.title}${n.poster ? " 🖼️" : ""}</span>
+          <strong>${n.tag}</strong>
+        </li>
+      `).join("");
+    }
+
+    function renderNotificationsFeed() {
+      const container = document.getElementById("subContent");
+      container.className = "notif-feed-grid";
+      const list = getAllNotifications();
+
+      container.innerHTML = list.map(n => `
+        <article class="notif-card">
+          ${n.poster ? `<img src="${n.poster}" alt="${n.title}" class="notif-poster-img" />` : ""}
+          <div class="notif-card-body">
+            <div class="notif-top-row">
+              <div class="notif-badges">
+                <span class="notif-badge">${n.tag}</span>
+                <span class="notif-class-badge">${n.className}</span>
+              </div>
+              <span class="notif-date">${n.date}</span>
+            </div>
+            <h4 class="notif-title">${n.title}</h4>
+            <p class="notif-msg">${n.message}</p>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    renderDesktopNoticeBoard();
+
+    /* ================= PAID COURSES DATA (CLASS 9, 10, 11, 12) ================= */
+    const paidCoursesList = [
+      {
+        id: "c12-crash",
+        classNum: "12",
+        classLabel: "Class 12th",
+        medium: "Hindi & English",
+        gradient: "linear-gradient(135deg, #072452 0%, #1D4ED8 100%)",
+        stripText: "LIVE + RECORDED • NOTES • TEST SERIES",
+        poster: "",
+        title: "Manzil Crash Course 2027 (PCM / PCB)",
+        features: [
+          "Physics, Chemistry, Maths, Biology, Hindi & English",
+          "Chapter-Wise PDF Notes + Question Bank Solution",
+          "Sunday Weekly Test Series & Model Paper"
+        ],
+        mrp: "₹999",
+        offerPrice: "₹499",
+        discountBadge: "50% OFF",
+        offerText: "Limited Period Board Offer"
+      },
+      {
+        id: "c12-target",
+        classNum: "12",
+        classLabel: "Class 12th",
+        medium: "Bihar Board",
+        gradient: "linear-gradient(135deg, #651A1A 0%, #DC2626 100%)",
+        stripText: "FULL SYLLABUS • DPP • DOUBT SUPPORT",
+        poster: "",
+        title: "Lakshya Full Year Batch 2026–27",
+        features: [
+          "Complete NCERT Line-by-Line Classes",
+          "Handwritten Notes + Daily Practice Sheet (DPP)",
+          "Personal Doubt Support & Monthly Parent Report"
+        ],
+        mrp: "₹2,499",
+        offerPrice: "₹1,499",
+        discountBadge: "40% OFF",
+        offerText: "Save ₹1,000 Today"
+      },
+      {
+        id: "c11-foundation",
+        classNum: "11",
+        classLabel: "Class 11th",
+        medium: "Science Stream",
+        gradient: "linear-gradient(135deg, #064E3B 0%, #059669 100%)",
+        stripText: "STRONG BASICS • CONCEPT NOTES • TESTS",
+        poster: "",
+        title: "Aarambh Class 11th Science Batch",
+        features: [
+          "Strong Basics for Physics, Chemistry, Maths & Bio",
+          "Concept Builder Notes & Weekly Objective Tests",
+          "Smooth Preparation Bridge for Class 12th"
+        ],
+        mrp: "₹1,999",
+        offerPrice: "₹1,199",
+        discountBadge: "40% OFF",
+        offerText: "Special Admission Discount"
+      },
+      {
+        id: "c10-board",
+        classNum: "10",
+        classLabel: "Class 10th",
+        medium: "Matric Board",
+        gradient: "linear-gradient(135deg, #78350F 0%, #D97706 100%)",
+        stripText: "MATRIC TARGET • VVI GUESS • MOCK TEST",
+        poster: "",
+        title: "Sankalp Matric Board Target Batch",
+        features: [
+          "Science, Mathematics, Social Science, Hindi & English",
+          "VVI Objective + Subjective Guess Questions",
+          "Full-Length Board Pattern Mock Tests"
+        ],
+        mrp: "₹1,499",
+        offerPrice: "₹799",
+        discountBadge: "47% OFF",
+        offerText: "Matric Special Offer"
+      },
+      {
+        id: "c9-foundation",
+        classNum: "9",
+        classLabel: "Class 9th",
+        medium: "Foundation",
+        gradient: "linear-gradient(135deg, #3B0764 0%, #7C3AED 100%)",
+        stripText: "NCERT FOUNDATION • REVISION QUIZ",
+        poster: "",
+        title: "Neev Class 9th All-Subject Batch",
+        features: [
+          "NCERT Maths & Science Complete Concept Clarity",
+          "Easy Chapter Notes + Weekly Revision Quiz",
+          "Regular Doubt Clearing Sessions"
+        ],
+        mrp: "₹1,299",
+        offerPrice: "₹699",
+        discountBadge: "46% OFF",
+        offerText: "Early Bird Offer"
+      }
+    ];
+
+    /* ================= STUDENT AUTH & STORED COURSES STATE ================= */
+    const STUDENTS_DB_KEY = "msc_students_db";
+    const SESSION_USER_KEY = "msc_active_student_id";
+
+    let studentsDB = [];
+    let currentUser = null;
+    let pendingCourseForCheckout = null;
+    let authMode = "login";
+    let activeCourseFilter = "all";
+
+    try {
+      studentsDB = JSON.parse(localStorage.getItem(STUDENTS_DB_KEY) || "[]");
+      if (!Array.isArray(studentsDB)) studentsDB = [];
+      const activeId = localStorage.getItem(SESSION_USER_KEY);
+      if (activeId) {
+        currentUser = studentsDB.find(s => String(s.identifier).toLowerCase() === String(activeId).toLowerCase()) || null;
+      }
+    } catch (e) {
+      studentsDB = [];
+      currentUser = null;
+    }
+
+    function saveStudentsDB() {
+      try {
+        localStorage.setItem(STUDENTS_DB_KEY, JSON.stringify(studentsDB));
+      } catch (e) {}
+    }
+
+    function getEnrolledCourseIds() {
+      if (!currentUser) return [];
+      const fresh = studentsDB.find(
+        s => String(s.identifier).toLowerCase() === String(currentUser.identifier).toLowerCase()
+      );
+      return fresh && Array.isArray(fresh.enrolledCourses) ? fresh.enrolledCourses : [];
+    }
+
+    function updateAuthUI() {
+      const headerBtn = document.getElementById("headerAuthBtn");
+      const drawerLabel = document.getElementById("drawerAuthLabel");
+      const greetingUser = document.getElementById("greetingUser");
+      const greetingSub = document.getElementById("greetingSub");
+      const drawerSub = document.getElementById("drawerStudentSub");
+
+      if (currentUser) {
+        const unlockedCount = getEnrolledCourseIds().length;
+        const firstName = (currentUser.name || "Student").split(" ")[0];
+        if (headerBtn) {
+          headerBtn.textContent = firstName;
+          headerBtn.classList.add("logged-in");
+          headerBtn.title = "Logout (" + currentUser.identifier + ")";
+        }
+        if (drawerLabel) {
+          drawerLabel.textContent = "🚪 Logout (" + firstName + ")";
+        }
+        if (greetingUser) {
+          greetingUser.textContent = "Hello, " + currentUser.name;
+        }
+        if (greetingSub) {
+          greetingSub.textContent = "Logged in (" + currentUser.identifier + ") • Unlocked Courses: " + unlockedCount;
+        }
+        if (drawerSub) {
+          drawerSub.textContent = currentUser.identifier;
+        }
+      } else {
+        if (headerBtn) {
+          headerBtn.textContent = "Login";
+          headerBtn.classList.remove("logged-in");
+          headerBtn.title = "Student Login / Sign Up";
+        }
+        if (drawerLabel) {
+          drawerLabel.textContent = "🔐 Student Login / Sign Up";
+        }
+        if (greetingUser) {
+          greetingUser.textContent = "Hello, Student";
+        }
+        if (greetingSub) {
+          greetingSub.textContent = "Welcome back to Maa Science Classes • Login karke courses unlock karein";
+        }
+        if (drawerSub) {
+          drawerSub.textContent = "Mashrak • Classes 9th – 12th";
+        }
+      }
+    }
+
+    function handleDrawerAccountClick() {
+      toggleDrawer(false);
+      handleHeaderAuthClick();
+    }
+    
+const LAST_LOGIN_KEY = "msc_last_login_identifier";
+
+    function saveLastLoginIdentifier(identifier) {
+      try {
+        if (identifier) {
+          localStorage.setItem(LAST_LOGIN_KEY, identifier.trim());
+        }
+      } catch (e) {}
+    }
+
+    function getLastLoginIdentifier() {
+      try {
+        return localStorage.getItem(LAST_LOGIN_KEY) || "";
+      } catch (e) {
+        return "";
+      }
+    }
+
+    function handleHeaderAuthClick() {
+      if (currentUser) {
+        if (confirm("Kya aap account se logout karna chahte hain?")) {
+          currentUser = null;
+          try {
+            localStorage.removeItem(SESSION_USER_KEY);
+          } catch (e) {}
+          updateAuthUI();
+          if (document.getElementById("paidFilterBar").style.display !== "none") {
+            renderPaidCourses(activeCourseFilter);
+          }
+        }
+      } else {
+        openAuthModal("login");
+      }
+    }
+
+   function openAuthModal(mode = "login") {
+      switchAuthTab(mode);
+      const idInput = document.getElementById("authIdentifier");
+      if (idInput && !idInput.value) {
+        idInput.value = getLastLoginIdentifier();
+      }
+      document.getElementById("authStatusMsg").textContent = "";
+      document.getElementById("authModal").classList.add("open");
+    }
+
+    function closeAuthModal() {
+      document.getElementById("authModal").classList.remove("open");
+      pendingCourseForCheckout = null;
+    }
+
+    function closeAuthModalOnBackdrop(e) {
+      if (e.target && e.target.id === "authModal") closeAuthModal();
+    }
+
+    function switchAuthTab(mode) {
+      authMode = mode;
+      const isSignup = mode === "signup";
+      document.getElementById("tabLoginBtn").classList.toggle("active", !isSignup);
+      document.getElementById("tabSignupBtn").classList.toggle("active", isSignup);
+      document.getElementById("nameFieldGroup").style.display = isSignup ? "block" : "none";
+      document.getElementById("authName").required = isSignup;
+      document.getElementById("authSubmitBtn").textContent = isSignup ? "Sign Up & Save Account" : "Login & Continue";
+      document.getElementById("authStatusMsg").textContent = "";
+    }
+
+    function isValidEmailOrPhone(value) {
+      const trimmed = String(value || "").trim();
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      const phoneRegex = /^[6-9]\d{9}$/;
+      return emailRegex.test(trimmed) || phoneRegex.test(trimmed);
+    }
+
+    function handleAuthSubmit(event) {
+      event.preventDefault();
+      const identifier = document.getElementById("authIdentifier").value.trim();
+      const password = document.getElementById("authPassword").value;
+      const nameInput = document.getElementById("authName").value.trim();
+      const statusEl = document.getElementById("authStatusMsg");
+
+      if (!isValidEmailOrPhone(identifier)) {
+        statusEl.style.color = "#DC2626";
+        statusEl.textContent = "Kripya sahi Email ya 10-digit Phone Number dalein.";
+        return;
+      }
+
+      if (password.length < 6) {
+        statusEl.style.color = "#DC2626";
+        statusEl.textContent = "Password kam se kam 6 characters ka hona chahiye.";
+        return;
+      }
+
+      const existingIndex = studentsDB.findIndex(
+        s => String(s.identifier).toLowerCase() === identifier.toLowerCase()
+      );
+
+      if (authMode === "signup") {
+        if (existingIndex !== -1) {
+          statusEl.style.color = "#DC2626";
+          statusEl.textContent = "Ye Email/Phone pehle se registered hai. Kripya Login tab chunein.";
+          return;
+        }
+
+        const newStudent = {
+          name: nameInput || (identifier.includes("@") ? identifier.split("@")[0] : "Student (" + identifier.slice(-4) + ")"),
+          identifier: identifier,
+          password: password,
+          enrolledCourses: []
+        };
+        studentsDB.push(newStudent);
+        saveStudentsDB();
+        currentUser = newStudent;
+        try {
+          localStorage.setItem(SESSION_USER_KEY, currentUser.identifier);
+        } catch (e) {}
+        statusEl.style.color = "#15803D";
+        statusEl.textContent = "Account create aur save ho gaya hai!";
+      } else {
+        if (existingIndex === -1) {
+          statusEl.style.color = "#DC2626";
+          statusEl.textContent = "Account nahi mila. Pehle 'New Student Sign Up' se register karein.";
+          return;
+        }
+
+        const student = studentsDB[existingIndex];
+        if (student.password !== password) {
+          statusEl.style.color = "#DC2626";
+          statusEl.textContent = "Password galat hai. Dobara koshish karein.";
+          return;
+        }
+
+        currentUser = student;
+        try {
+          localStorage.setItem(SESSION_USER_KEY, currentUser.identifier);
+        } catch (e) {}
+        statusEl.style.color = "#15803D";
+        statusEl.textContent = "Login successful! Aapke unlocked courses load ho rahe hain.";
+      }
+
+      updateAuthUI();
+      saveLastLoginIdentifier(identifier);
+      const courseToOpen = pendingCourseForCheckout;
+      setTimeout(() => {
+        closeAuthModal();
+        if (document.getElementById("paidFilterBar").style.display !== "none") {
+          renderPaidCourses(activeCourseFilter);
+        }
+        if (courseToOpen) {
+          if (getEnrolledCourseIds().includes(courseToOpen.id)) {
+            renderPaidCourses(activeCourseFilter);
+          } else {
+            openCheckoutModal(courseToOpen);
+          }
+        }
+      }, 450);
+    }
+
+    /* ================= UNLOCKED COURSE STUDY CONTENT ================= */
+    const courseStudyMaterials = {
+      "c12-crash": [
+        { title: "Physics Crash Notes & Formula Sheet", desc: "Manzil Crash Course 2027 • Class 12th", btn: "Open PDF" },
+        { title: "Chemistry & Maths Important Questions", desc: "Board Exam VVI Objective & Subjective", btn: "Open PDF" },
+        { title: "Sunday Weekly Test Series & Solutions", desc: "Full Syllabus Practice Set", btn: "Start" }
+      ],
+      "c12-target": [
+        { title: "NCERT Line-by-Line Study Notes", desc: "Lakshya Batch 2026–27 • Class 12th", btn: "Open PDF" },
+        { title: "Daily Practice Sheet (DPP) & Handwritten Notes", desc: "Chapter-wise Practice & Derivations", btn: "Download" }
+      ],
+      "c11-foundation": [
+        { title: "Class 11th Science Foundation Notes", desc: "Aarambh Batch • Physics, Chem, Maths & Bio", btn: "Open PDF" },
+        { title: "Weekly Concept Test Sheet", desc: "Basic to Board Level Practice", btn: "Open PDF" }
+      ],
+      "c10-board": [
+        { title: "Matric Board VVI Notes & Guess Questions", desc: "Sankalp Batch • Class 10th", btn: "Open PDF" },
+        { title: "Full-Length Model & Mock Test Papers", desc: "Matric Exam Pattern Practice", btn: "Open PDF" }
+      ],
+      "c9-foundation": [
+        { title: "Class 9th NCERT Concept Notes", desc: "Neev Batch • Maths & Science", btn: "Open PDF" },
+        { title: "Weekly Revision Quiz & Worksheets", desc: "Foundation Practice Material", btn: "Open PDF" }
+      ]
+    };
+
+    /* ================= UNLOCKED COURSE HUB (LIVE, RECORDED, NOTES, TEST, ROUTINE, WHATSAPP) ================= */
+    const courseHubData = {
+      "c12-crash": {
+        routineImg: "",
+        whatsappUrl: "https://whatsapp.com/",
+        live: [
+          { title: "Physics Live: Electrostatics & Gauss Law", desc: "Daily Live Class • 04:00 PM IST", btn: "Join Live" },
+          { title: "Chemistry Live: Chemical Kinetics", desc: "Live Doubt & Numerical Session", btn: "Join Live" }
+        ],
+        recorded: [
+          { title: "Recorded Lec 01: Electric Charge & Fields", desc: "Full HD Recorded Class • 1h 15m", btn: "Watch" },
+          { title: "Recorded Lec 02: Matrices & Determinants", desc: "Board Exam Revision Lecture", btn: "Watch" }
+        ],
+        notes: [
+          { title: "Physics Crash Notes & Formula Sheet", desc: "Chapter-wise PDF Notes • Class 12th", btn: "Open PDF" },
+          { title: "Chemistry & Maths Important Questions", desc: "VVI Objective & Subjective PDF", btn: "Open PDF" }
+        ],
+        test: [
+          { title: "Sunday Weekly Test Series #01", desc: "Physics, Chemistry & Maths • 70 Marks", btn: "Start Test" },
+          { title: "Model Paper Practice Set", desc: "Bihar Board Pattern Questions", btn: "Start Test" }
+        ]
+      },
+      "c12-target": {
+        routineImg: "",
+        whatsappUrl: "https://whatsapp.com/",
+        live: [
+          { title: "Lakshya Live Batch: NCERT Line-by-Line", desc: "Morning / Evening Batch Live", btn: "Join Live" }
+        ],
+        recorded: [
+          { title: "Recorded Foundation Classes", desc: "Complete Backup Lectures", btn: "Watch" }
+        ],
+        notes: [
+          { title: "Handwritten Notes & DPP PDFs", desc: "Daily Practice Sheet + Solutions", btn: "Open PDF" }
+        ],
+        test: [
+          { title: "Chapter-Wise Objective Test", desc: "Instant Practice & Self Check", btn: "Start Test" }
+        ]
+      },
+      "c11-foundation": {
+        routineImg: "",
+        whatsappUrl: "https://whatsapp.com/",
+        live: [
+          { title: "Class 11th Science Live Concept Class", desc: "Physics, Chemistry, Maths & Bio", btn: "Join Live" }
+        ],
+        recorded: [
+          { title: "Basic Maths & Units Recorded Class", desc: "Foundation Backup Lectures", btn: "Watch" }
+        ],
+        notes: [
+          { title: "Class 11th Concept Builder Notes", desc: "Chapter Notes & Formula Summary", btn: "Open PDF" }
+        ],
+        test: [
+          { title: "Weekly Foundation Test", desc: "Concept Clarity Assessment", btn: "Start Test" }
+        ]
+      },
+      "c10-board": {
+        routineImg: "",
+        whatsappUrl: "https://whatsapp.com/",
+        live: [
+          { title: "Matric Board Live Revision Class", desc: "Science & Ganit Live Session", btn: "Join Live" }
+        ],
+        recorded: [
+          { title: "Matric Recorded Lectures", desc: "Chapter-wise Revision Videos", btn: "Watch" }
+        ],
+        notes: [
+          { title: "Matric VVI Notes & Guess Questions", desc: "Short & Long Answer PDF", btn: "Open PDF" }
+        ],
+        test: [
+          { title: "Matric Mock Test Series", desc: "Board Pattern Practice Test", btn: "Start Test" }
+        ]
+      },
+      "c9-foundation": {
+        routineImg: "",
+        whatsappUrl: "https://whatsapp.com/",
+        live: [
+          { title: "Class 9th Foundation Live Class", desc: "Ganit & Vigyan Live Session", btn: "Join Live" }
+        ],
+        recorded: [
+          { title: "Class 9th Recorded Classes", desc: "NCERT Chapter Backup", btn: "Watch" }
+        ],
+        notes: [
+          { title: "Class 9th Easy Chapter Notes", desc: "Notes & Worksheet PDF", btn: "Open PDF" }
+        ],
+        test: [
+          { title: "Weekly Revision Quiz", desc: "Class 9th Practice Test", btn: "Start Test" }
+        ]
+      }
+    };
+
+    let activeEnrolledCourse = null;
+    let activeCourseHubTab = "live";
+
+    function openEnrolledCourse(course, tab = "live") {
+      activeEnrolledCourse = course;
+      activeCourseHubTab = tab;
+
+      document.getElementById("homeView").style.display = "none";
+      const subView = document.getElementById("subView");
+      subView.classList.add("active");
+      document.getElementById("subTitle").innerText = course.title;
+
+      const paidFilterBar = document.getElementById("paidFilterBar");
+      const ncertFilterBar = document.getElementById("ncertFilterBar");
+      if (paidFilterBar) paidFilterBar.style.display = "none";
+      if (ncertFilterBar) ncertFilterBar.style.display = "none";
+
+      setActiveNav("navCourses");
+      renderEnrolledCourseHub();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function switchCourseHubTab(tab) {
+      activeCourseHubTab = tab;
+      renderEnrolledCourseHub();
+    }
+
+    function renderEnrolledCourseHub() {
+      const course = activeEnrolledCourse;
+      if (!course) return;
+
+      const data = courseHubData[course.id] || {
+        routineImg: "",
+        whatsappUrl: "https://whatsapp.com/",
+        live: [],
+        recorded: [],
+        notes: [],
+        test: []
+      };
+
+      const tabs = [
+        { key: "live", label: "🔴 Live Class" },
+        { key: "recorded", label: "🎬 Recorded Class" },
+        { key: "notes", label: "📝 Notes" },
+        { key: "test", label: "✍️ Test" },
+        { key: "routine", label: "🗓️ Class Routine" },
+        { key: "whatsapp", label: "💬 WhatsApp" }
+      ];
+
+      let tabBodyHtml = "";
+
+      if (activeCourseHubTab === "routine") {
+        tabBodyHtml = `
+          <div class="routine-card">
+            <h4>Class Routine — ${course.title}</h4>
+            <div class="routine-img-box">
+              ${
+                data.routineImg
+                  ? `<img src="${data.routineImg}" alt="${course.title} Class Routine" />`
+                  : `<div class="routine-placeholder">
+                       <strong>Class Routine Image Yahan Dikhegi</strong><br/>
+                       Apne routine poster ka image link <code>courseHubData["${course.id}"].routineImg</code> me daal dein.
+                     </div>`
+              }
+            </div>
+          </div>
+        `;
+      } else if (activeCourseHubTab === "whatsapp") {
+        tabBodyHtml = `
+          <div class="whatsapp-box">
+            <div>
+              <h4>WhatsApp Batch & Doubt Group</h4>
+              <p>${course.title} ke live class alert, PDF notes aur doubt discussion ke liye group join karein.</p>
+            </div>
+            <a href="${data.whatsappUrl || "https://whatsapp.com/"}" target="_blank" rel="noopener noreferrer" class="whatsapp-join-btn">
+              <span>Join WhatsApp</span>
+            </a>
+          </div>
+        `;
+      } else {
+        const list = data[activeCourseHubTab] || [];
+        if (list.length === 0) {
+          tabBodyHtml = `
+            <div class="item-card" style="justify-content: center; text-align: center; padding: 26px 16px;">
+              <div class="item-info">
+                <h4>No content available</h4>
+                <p>Is section me abhi koi item add nahi kiya gaya hai.</p>
+              </div>
+            </div>
+          `;
+        } else {
+          tabBodyHtml = `
+            <div class="items-grid">
+              ${list.map(item => `
+                <div class="item-card">
+                  <div class="item-info">
+                    <h4>${item.title}</h4>
+                    <p>${item.desc}</p>
+                  </div>
+                  <button class="action-pill">${item.btn}</button>
+                </div>
+              `).join("")}
+            </div>
+          `;
+        }
+      }
+
+      const container = document.getElementById("subContent");
+      container.className = "";
+      container.innerHTML = `
+        <div class="course-hub-banner">
+          <div>
+            <h3>🔓 ${course.title}</h3>
+            <p>Student: <strong>${currentUser ? currentUser.name : "Student"}</strong> • ${course.classLabel} • ${course.medium}</p>
+          </div>
+          <button class="action-pill" onclick="openSection('Paid Course')">All Courses</button>
+        </div>
+
+        <div class="course-tabs-bar">
+          ${tabs.map(t => `
+            <button class="course-tab-btn ${activeCourseHubTab === t.key ? "active" : ""}" onclick="switchCourseHubTab('${t.key}')">
+              ${t.label}
+            </button>
+          `).join("")}
+        </div>
+
+        ${tabBodyHtml}
+      `;
+    }
+
+    function initiateCoursePurchase(courseId) {
+      const course = paidCoursesList.find(c => c.id === courseId);
+      if (!course) return;
+
+      if (!currentUser) {
+        pendingCourseForCheckout = course;
+        openAuthModal("login");
+        const statusEl = document.getElementById("authStatusMsg");
+        statusEl.style.color = "#1D4ED8";
+        statusEl.textContent = "Course kharidne aur unlock karne ke liye pehle Login ya Sign Up karein.";
+        return;
+      }
+
+      if (getEnrolledCourseIds().includes(course.id)) {
+        openEnrolledCourse(course, "live");
+        return;
+      }
+
+      openCheckoutModal(course);
+    }
+
+    function openCheckoutModal(course) {
+      pendingCourseForCheckout = course;
+      document.getElementById("checkoutStatusMsg").textContent = "";
+      document.getElementById("checkoutCourseBox").innerHTML = `
+        <h4>${course.title}</h4>
+        <p>Student: <strong>${currentUser.name}</strong> (${currentUser.identifier})</p>
+        <p>${course.classLabel} • ${course.medium} • ${course.offerText}</p>
+        <div class="checkout-price-line">
+          Payable Amount: ${course.offerPrice}
+          <span style="font-size:12px; color:var(--text-muted); text-decoration:line-through; font-weight:500;">${course.mrp}</span>
+        </div>
+      `;
+      document.getElementById("checkoutModal").classList.add("open");
+    }
+
+    function closeCheckoutModal() {
+      document.getElementById("checkoutModal").classList.remove("open");
+      pendingCourseForCheckout = null;
+    }
+
+    function closeCheckoutModalOnBackdrop(e) {
+      if (e.target && e.target.id === "checkoutModal") closeCheckoutModal();
+    }
+
+    function confirmCoursePurchase() {
+      if (!pendingCourseForCheckout || !currentUser) return;
+      const mode = document.getElementById("paymentMode").value;
+      const course = pendingCourseForCheckout;
+
+      const studentIdx = studentsDB.findIndex(
+        s => String(s.identifier).toLowerCase() === String(currentUser.identifier).toLowerCase()
+      );
+      if (studentIdx === -1) return;
+
+      if (!Array.isArray(studentsDB[studentIdx].enrolledCourses)) {
+        studentsDB[studentIdx].enrolledCourses = [];
+      }
+
+      if (!studentsDB[studentIdx].enrolledCourses.includes(course.id)) {
+        studentsDB[studentIdx].enrolledCourses.push(course.id);
+        saveStudentsDB();
+        currentUser = studentsDB[studentIdx];
+      }
+
+      updateAuthUI();
+      const msgEl = document.getElementById("checkoutStatusMsg");
+      msgEl.style.color = "#15803D";
+      msgEl.textContent = `Badhai ho! "${course.title}" (${mode}) ke baad ab aapke account me UNLOCK ho gaya hai.`;
+
+      setTimeout(() => {
+        closeCheckoutModal();
+        renderPaidCourses(activeCourseFilter);
+      }, 750);
+    }
+
+    updateAuthUI();
+
+    /* ================= HERO BANNER SLIDES ================= */
+    const slides = [
+      { exam: "बिहार इंटर परीक्षा-2027", batch: "मंजिल बैच", title: "क्रैश कोर्स" },
+      { exam: "BSEB BOARD EXAM 2027", batch: "लक्ष्य बैच", title: "FULL SYLLABUS" },
+      { exam: "SUNDAY WEEKLY TEST", batch: "टेस्ट सीरीज", title: "LIVE RANKING" },
+      { exam: "FREE STUDY MATERIAL", batch: "नोट्स बैंक", title: "CHAPTER PDF" }
+    ];
+
+    let currentSlide = 0;
+
+    function setSlide(index) {
+      currentSlide = index;
+      const data = slides[index];
+      document.getElementById("bannerExam").innerText = data.exam;
+      document.getElementById("bannerBatch").innerText = data.batch;
+      document.getElementById("bannerMainTitle").innerText = data.title;
+      document.querySelectorAll(".dot").forEach((dot, i) => dot.classList.toggle("active", i === index));
+    }
+
+    setSlide(0);
+    setInterval(() => setSlide((currentSlide + 1) % slides.length), 4000);
+
+    function updateClassLabel() {
+      const val = document.getElementById("classSelect").value;
+      document.getElementById("bannerClassTag").innerText = `SCIENCE (${val})`;
+    }
+
+    function filterPaidCourses(classFilter) {
+      activeCourseFilter = classFilter;
+      document.querySelectorAll("#paidFilterBar .filter-chip").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.class === classFilter);
+      });
+      renderPaidCourses(classFilter);
+    }
+
+    function renderPaidCourses(classFilter) {
+      const container = document.getElementById("subContent");
+      container.className = "courses-grid";
+
+      const enrolledIds = getEnrolledCourseIds();
+
+      let filtered = paidCoursesList;
+      if (classFilter === "my") {
+        if (!currentUser) {
+          container.innerHTML = `
+            <div class="item-card" style="grid-column: 1 / -1; justify-content: center; text-align: center; padding: 28px 16px;">
+              <div class="item-info">
+                <h4>Apne unlocked courses dekhne ke liye Login karein</h4>
+                <p>Login ya Sign Up karne ke baad aapke liye gaye courses yahan unlock dikhenge.</p>
+              </div>
+            </div>
+          `;
+          return;
+        }
+        filtered = paidCoursesList.filter(c => enrolledIds.includes(c.id));
+        if (filtered.length === 0) {
+          container.innerHTML = `
+            <div class="item-card" style="grid-column: 1 / -1; justify-content: center; text-align: center; padding: 28px 16px;">
+              <div class="item-info">
+                <h4>Abhi tak koi course unlock nahi kiya gaya hai</h4>
+                <p>All Classes ya Class filter chunekar course buy karein—wo yahan unlock ho jayega.</p>
+              </div>
+            </div>
+          `;
+          return;
+        }
+      } else if (classFilter !== "all") {
+        filtered = paidCoursesList.filter(c => c.classNum === classFilter);
+      }
+
+      container.innerHTML = filtered.map(course => {
+        const isEnrolled = enrolledIds.includes(course.id);
+        const posterMedia = course.poster
+          ? `<img src="${course.poster}" alt="${course.title}" />`
+          : `<div class="poster-placeholder" style="background:${course.gradient};">
+               <div class="p-top">
+                 <span class="p-class-tag">${course.classLabel}</span>
+                 <span class="p-medium-tag">${course.medium}</span>
+               </div>
+               <div class="p-center">
+                 <h3>${course.title}</h3>
+                 <p>Maa Science Classes • Mashrak</p>
+               </div>
+               <span class="p-strip">${isEnrolled ? "🔓 UNLOCKED FOR YOU" : (course.stripText || "COMPLETE STUDY BATCH")}</span>
+             </div>`;
+
+        return `
+          <div class="course-card">
+            <div class="poster-box">
+              ${posterMedia}
+            </div>
+
+            <div class="course-body">
+              <div>
+                <div class="course-meta-row">
+                  <span class="class-pill">${course.classLabel}</span>
+                  <span class="offer-badge">${isEnrolled ? "🔓 UNLOCKED" : course.discountBadge}</span>
+                </div>
+                <h4 class="course-title">${course.title}</h4>
+                <ul class="course-features">
+                  ${course.features.map(f => `<li><span class="check-dot">✔</span><span>${f}</span></li>`).join("")}
+                </ul>
+              </div>
+
+              <div class="course-footer">
+                <div class="price-block">
+                  <div class="price-row">
+                    <span class="offer-price">${isEnrolled ? "Unlocked" : course.offerPrice}</span>
+                    ${isEnrolled ? "" : `<span class="mrp-price">${course.mrp}</span>`}
+                  </div>
+                  <span class="offer-note">${isEnrolled ? "Course Access Active" : course.offerText}</span>
+                </div>
+                <button class="buy-btn ${isEnrolled ? "enrolled" : ""}" onclick="initiateCoursePurchase('${course.id}')">
+                  ${isEnrolled ? "Open Course" : "Buy Now"}
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    /* ================= NCERT DATA (CLASS 9, 10, 11, 12 -> SUBJECTS -> CHAPTERS + PDF LINK) ================= */
+    const ncertBookData = [
+      {
+        classNum: "9",
+        classTitle: "Class 9th NCERT",
+        subtitle: "Ganit, Vigyan, Samajik Vigyan, Hindi & English",
+        subjects: [
+          {
+            id: "c9-math",
+            name: "Mathematics (Ganit)",
+            info: "NCERT Class 9 Maths Chapters",
+            chapters: [
+              { ch: "Chapter 1", title: "Number Systems (Sankhya Paddhati)", pdfUrl: "https://ncert.nic.in/textbook.php?iemh1=1-12" },
+              { ch: "Chapter 2", title: "Polynomials (Bahupad)", pdfUrl: "https://ncert.nic.in/textbook.php?iemh1=2-12" },
+              { ch: "Chapter 3", title: "Coordinate Geometry (Nirdeshank Jyamiti)", pdfUrl: "https://ncert.nic.in/textbook.php?iemh1=3-12" },
+              { ch: "Chapter 4", title: "Linear Equations in Two Variables", pdfUrl: "https://ncert.nic.in/textbook.php?iemh1=4-12" }
+            ]
+          },
+          {
+            id: "c9-science",
+            name: "Science (Vigyan)",
+            info: "Physics, Chemistry & Biology Chapters",
+            chapters: [
+              { ch: "Chapter 1", title: "Matter in Our Surroundings (Hamare Aas-Paas Ke Padarth)", pdfUrl: "https://ncert.nic.in/textbook.php?iesc1=1-12" },
+              { ch: "Chapter 2", title: "Is Matter Around Us Pure?", pdfUrl: "https://ncert.nic.in/textbook.php?iesc1=2-12" },
+              { ch: "Chapter 5", title: "The Fundamental Unit of Life (Jeevan Ki Maulik Ikai)", pdfUrl: "https://ncert.nic.in/textbook.php?iesc1=5-12" },
+              { ch: "Chapter 8", title: "Motion (Gati)", pdfUrl: "https://ncert.nic.in/textbook.php?iesc1=8-12" }
+            ]
+          }
+        ]
+      },
+      {
+        classNum: "10",
+        classTitle: "Class 10th NCERT",
+        subtitle: "Matric Board Complete Subjects & Chapters",
+        subjects: [
+          {
+            id: "c10-math",
+            name: "Mathematics (Ganit)",
+            info: "NCERT Class 10 Maths Chapters",
+            chapters: [
+              { ch: "Chapter 1", title: "Real Numbers (Vastavik Sankhyayein)", pdfUrl: "https://ncert.nic.in/textbook.php?jemh1=1-14" },
+              { ch: "Chapter 2", title: "Polynomials (Bahupad)", pdfUrl: "https://ncert.nic.in/textbook.php?jemh1=2-14" },
+              { ch: "Chapter 4", title: "Quadratic Equations (Dvighat Samikaran)", pdfUrl: "https://ncert.nic.in/textbook.php?jemh1=4-14" },
+              { ch: "Chapter 8", title: "Introduction to Trigonometry (Trikonmiti Ka Parichay)", pdfUrl: "https://ncert.nic.in/textbook.php?jemh1=8-14" }
+            ]
+          },
+          {
+            id: "c10-science",
+            name: "Science (Vigyan)",
+            info: "NCERT Class 10 Science Chapters",
+            chapters: [
+              { ch: "Chapter 1", title: "Chemical Reactions and Equations", pdfUrl: "https://ncert.nic.in/textbook.php?jesc1=1-13" },
+              { ch: "Chapter 6", title: "Life Processes (Jaiv Prakram)", pdfUrl: "https://ncert.nic.in/textbook.php?jesc1=6-13" },
+              { ch: "Chapter 10", title: "Light – Reflection and Refraction (Prakash)", pdfUrl: "https://ncert.nic.in/textbook.php?jesc1=10-13" },
+              { ch: "Chapter 12", title: "Electricity (Vidyut)", pdfUrl: "https://ncert.nic.in/textbook.php?jesc1=12-13" }
+            ]
+          }
+        ]
+      },
+      {
+        classNum: "11",
+        classTitle: "Class 11th NCERT",
+        subtitle: "Physics, Chemistry, Mathematics & Biology",
+        subjects: [
+          {
+            id: "c11-phy",
+            name: "Physics (Bhautiki)",
+            info: "Class 11th NCERT Physics Chapters",
+            chapters: [
+              { ch: "Chapter 2", title: "Units and Measurements (Matrak Aur Mapan)", pdfUrl: "https://ncert.nic.in/textbook.php?keph1=1-7" },
+              { ch: "Chapter 3", title: "Motion in a Straight Line (Saral Rekha Mein Gati)", pdfUrl: "https://ncert.nic.in/textbook.php?keph1=2-7" },
+              { ch: "Chapter 5", title: "Laws of Motion (Gati Ke Niyam)", pdfUrl: "https://ncert.nic.in/textbook.php?keph1=4-7" }
+            ]
+          },
+          {
+            id: "c11-chem",
+            name: "Chemistry (Rasayan Vigyan)",
+            info: "Class 11th NCERT Chemistry Chapters",
+            chapters: [
+              { ch: "Chapter 1", title: "Some Basic Concepts of Chemistry", pdfUrl: "https://ncert.nic.in/textbook.php?kech1=1-9" },
+              { ch: "Chapter 2", title: "Structure of Atom (Parmanu Ki Sanrachna)", pdfUrl: "https://ncert.nic.in/textbook.php?kech1=2-9" }
+            ]
+          },
+          {
+            id: "c11-math",
+            name: "Mathematics (Ganit)",
+            info: "Class 11th NCERT Maths Chapters",
+            chapters: [
+              { ch: "Chapter 1", title: "Sets (Samuchchay)", pdfUrl: "https://ncert.nic.in/textbook.php?kemh1=1-14" },
+              { ch: "Chapter 3", title: "Trigonometric Functions", pdfUrl: "https://ncert.nic.in/textbook.php?kemh1=3-14" }
+            ]
+          },
+          {
+            id: "c11-bio",
+            name: "Biology (Jeev Vigyan)",
+            info: "Class 11th NCERT Biology Chapters",
+            chapters: [
+              { ch: "Chapter 1", title: "The Living World (Jeevat Jagat)", pdfUrl: "https://ncert.nic.in/textbook.php?kebo1=1-19" },
+              { ch: "Chapter 8", title: "Cell: The Unit of Life (Koshika)", pdfUrl: "https://ncert.nic.in/textbook.php?kebo1=8-19" }
+            ]
+          }
+        ]
+      },
+      {
+        classNum: "12",
+        classTitle: "Class 12th NCERT",
+        subtitle: "Inter Board Science — Physics, Chemistry, Maths & Biology",
+        subjects: [
+          {
+            id: "c12-phy",
+            name: "Physics (Bhautiki)",
+            info: "Part 1 & Part 2 NCERT Chapters",
+            chapters: [
+              { ch: "Chapter 1", title: "Electric Charges and Fields (Vidyut Aavesh Tatha Kshetra)", pdfUrl: "https://ncert.nic.in/textbook.php?leph1=1-8" },
+              { ch: "Chapter 2", title: "Electrostatic Potential and Capacitance", pdfUrl: "https://ncert.nic.in/textbook.php?leph1=2-8" },
+              { ch: "Chapter 3", title: "Current Electricity (Dhara Vidyut)", pdfUrl: "https://ncert.nic.in/textbook.php?leph1=3-8" },
+              { ch: "Chapter 4", title: "Moving Charges and Magnetism", pdfUrl: "https://ncert.nic.in/textbook.php?leph1=4-8" }
+            ]
+          },
+          {
+            id: "c12-chem",
+            name: "Chemistry (Rasayan Vigyan)",
+            info: "Physical, Organic & Inorganic Chapters",
+            chapters: [
+              { ch: "Chapter 1", title: "Solutions (Vilyan)", pdfUrl: "https://ncert.nic.in/textbook.php?lech1=1-10" },
+              { ch: "Chapter 2", title: "Electrochemistry (Vaishyut Rasayan)", pdfUrl: "https://ncert.nic.in/textbook.php?lech1=2-10" },
+              { ch: "Chapter 3", title: "Chemical Kinetics (Rasayanik Balgatiki)", pdfUrl: "https://ncert.nic.in/textbook.php?lech1=3-10" }
+            ]
+          },
+          {
+            id: "c12-math",
+            name: "Mathematics (Ganit)",
+            info: "Calculus, Vectors, Matrices & Probability",
+            chapters: [
+              { ch: "Chapter 2", title: "Inverse Trigonometric Functions", pdfUrl: "https://ncert.nic.in/textbook.php?lemh1=2-6" },
+              { ch: "Chapter 3", title: "Matrices (Aavyuh)", pdfUrl: "https://ncert.nic.in/textbook.php?lemh1=3-6" },
+              { ch: "Chapter 5", title: "Continuity and Differentiability", pdfUrl: "https://ncert.nic.in/textbook.php?lemh1=5-6" }
+            ]
+          },
+          {
+            id: "c12-bio",
+            name: "Biology (Jeev Vigyan)",
+            info: "Reproduction, Genetics & Biotechnology",
+            chapters: [
+              { ch: "Chapter 2", title: "Sexual Reproduction in Flowering Plants", pdfUrl: "https://ncert.nic.in/textbook.php?lebo1=2-13" },
+              { ch: "Chapter 5", title: "Molecular Basis of Inheritance", pdfUrl: "https://ncert.nic.in/textbook.php?lebo1=5-13" }
+            ]
+          }
+        ]
+      }
+    ];
+
+    let ncertFilterClass = "all";
+    let selectedNcertClass = null;
+    let selectedNcertSubject = null;
+
+    function filterNcertClasses(classNum) {
+      ncertFilterClass = classNum;
+      selectedNcertClass = null;
+      selectedNcertSubject = null;
+      document.querySelectorAll("#ncertFilterBar .filter-chip").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.ncertClass === classNum);
+      });
+      renderNcertExplorer();
+    }
+
+    function selectNcertClassBox(classNum) {
+      const found = ncertBookData.find(c => c.classNum === classNum);
+      if (!found) return;
+      selectedNcertClass = found;
+      selectedNcertSubject = null;
+      renderNcertExplorer();
+    }
+
+    function selectNcertSubjectCard(subjectId) {
+      if (!selectedNcertClass) return;
+      const foundSub = selectedNcertClass.subjects.find(s => s.id === subjectId);
+      if (!foundSub) return;
+      selectedNcertSubject = foundSub;
+      renderNcertExplorer();
+    }
+
+    function stepBackNcert() {
+      if (selectedNcertSubject) {
+        selectedNcertSubject = null;
+      } else if (selectedNcertClass) {
+        selectedNcertClass = null;
+      }
+      renderNcertExplorer();
+    }
+
+    function renderNcertExplorer() {
+      const container = document.getElementById("subContent");
+
+      if (selectedNcertClass && selectedNcertSubject) {
+        container.className = "";
+        container.innerHTML = `
+          <div class="ncert-breadcrumb-bar">
+            <div class="ncert-path">
+              <span>NCERT</span> › <span>${selectedNcertClass.classTitle}</span> › <span class="current">${selectedNcertSubject.name}</span>
+            </div>
+            <button class="step-back-btn" onclick="stepBackNcert()">← Subjects Par Jayein</button>
+          </div>
+
+          <div class="chapter-list-grid">
+            ${selectedNcertSubject.chapters.map(chap => `
+              <div class="chapter-row-card">
+                <div>
+                  <span class="chapter-num-tag">${chap.ch}</span>
+                  <h4>${chap.title}</h4>
+                  <p>${selectedNcertClass.classTitle} • ${selectedNcertSubject.name}</p>
+                </div>
+                <a href="${chap.pdfUrl}" target="_blank" rel="noopener noreferrer" class="view-pdf-btn">
+                  📄 View PDF
+                </a>
+              </div>
+            `).join("")}
+          </div>
+        `;
+        return;
+      }
+
+      if (selectedNcertClass) {
+        container.className = "";
+        container.innerHTML = `
+          <div class="ncert-breadcrumb-bar">
+            <div class="ncert-path">
+              <span>NCERT</span> › <span class="current">${selectedNcertClass.classTitle}</span>
+            </div>
+            <button class="step-back-btn" onclick="stepBackNcert()">← All Classes Par Jayein</button>
+          </div>
+
+          <div class="ncert-subject-grid">
+            ${selectedNcertClass.subjects.map(sub => `
+              <div class="ncert-subject-card" onclick="selectNcertSubjectCard('${sub.id}')">
+                <div>
+                  <h4>${sub.name}</h4>
+                  <p>${sub.info} • ${sub.chapters.length} Chapters</p>
+                </div>
+                <span class="ncert-arrow-pill">Chapters →</span>
+              </div>
+            `).join("")}
+          </div>
+        `;
+        return;
+      }
+
+      container.className = "";
+      const list = ncertFilterClass === "all"
+        ? ncertBookData
+        : ncertBookData.filter(c => c.classNum === ncertFilterClass);
+
+      container.innerHTML = `
+        <div class="ncert-class-grid">
+          ${list.map(cls => `
+            <div class="ncert-class-box" onclick="selectNcertClassBox('${cls.classNum}')">
+              <div>
+                <span class="ncert-class-badge">Class ${cls.classNum}th</span>
+                <h4>${cls.classTitle}</h4>
+                <p>${cls.subtitle}</p>
+              </div>
+              <span class="ncert-arrow-pill">Open Subjects →</span>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    /* ================= SOCIAL LINKS DATA ================= */
+    const socialLogos = {
+      insta: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>`,
+      website: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`,
+      whatsapp: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>`,
+      youtube: `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>`,
+      facebook: `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>`
+    };
+
+    const socialLinksData = [
+      {
+        name: "Instagram",
+        desc: "Daily Reels, Shorts & Coaching Updates",
+        bg: "linear-gradient(135deg, #F58529, #DD2A7B, #8134AF)",
+        logo: socialLogos.insta,
+        url: "https://instagram.com/"
+      },
+      {
+        name: "Website",
+        desc: "Maa Science Classes Official Portal",
+        bg: "linear-gradient(135deg, #0B3574, #2563EB)",
+        logo: socialLogos.website,
+        url: "https://maa-science-classes.onrender.com/"
+      },
+      {
+        name: "WhatsApp",
+        desc: "Notes PDF, Test Alert & Batch Group",
+        bg: "linear-gradient(135deg, #16A34A, #22C55E)",
+        logo: socialLogos.whatsapp,
+        url: "https://whatsapp.com/"
+      },
+      {
+        name: "YouTube",
+        desc: "Free Lectures, Revision & Live Classes",
+        bg: "linear-gradient(135deg, #DC2626, #EF4444)",
+        logo: socialLogos.youtube,
+        url: "https://youtube.com/"
+      },
+      {
+        name: "Facebook",
+        desc: "Official Page, Announcements & Posters",
+        bg: "linear-gradient(135deg, #1D4ED8, #3B82F6)",
+        logo: socialLogos.facebook,
+        url: "https://facebook.com/"
+      }
+    ];
+
+    function renderSocialLinksSection() {
+      const container = document.getElementById("subContent");
+      container.className = "social-grid";
+      container.innerHTML = socialLinksData.map(item => `
+        <div class="social-card">
+          <div class="social-left">
+            <div class="social-logo-box" style="background:${item.bg};">${item.logo}</div>
+            <div class="social-meta">
+              <h4>${item.name}</h4>
+              <p>${item.desc}</p>
+            </div>
+          </div>
+          <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="join-link-btn">Join</a>
+        </div>
+      `).join("");
+    }
+
+    /* ================= DRAWER & NAVIGATION ================= */
+    function toggleDrawer(open) {
+      document.getElementById("sideDrawer").classList.toggle("open", open);
+      document.getElementById("drawerOverlay").style.display = open ? "block" : "none";
+    }
+
+    function setActiveNav(navId) {
+      document.querySelectorAll(".nav-item").forEach(btn => btn.classList.remove("active"));
+      if (navId && document.getElementById(navId)) {
+        document.getElementById(navId).classList.add("active");
+      }
+    }
+
+    function openHome() {
+      document.getElementById("homeView").style.display = "block";
+      document.getElementById("subView").classList.remove("active");
+      setActiveNav("navHome");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function quickSearch(query) {
+      const q = String(query || "").toLowerCase();
+      document.querySelectorAll("#categoryGrid .grid-card").forEach(card => {
+        card.style.display = card.innerText.toLowerCase().includes(q) ? "flex" : "none";
+      });
+    }
+
+    const sectionSampleData = {
+      "Free Courses": [],
+      "Book Test": [],
+      "Books": [],
+      "Free Test": [],
+      "Free Notes": [
+        { title: "Electrostatics Handwritten Notes", desc: "Class 12 Physics • Chapter 1", btn: "Download" },
+        { title: "Chemical Kinetics Short Notes", desc: "Class 12 Chemistry • Important Derivations", btn: "Download" },
+        { title: "Biology Reproduction Notes", desc: "Class 12 Biology • Diagram Based PDF", btn: "Download" }
+      ],
+      "Class Timetable": [
+        { title: "Morning Batch (7:00 AM – 10:00 AM)", desc: "Physics • Chemistry • Mathematics", btn: "Active" },
+        { title: "Evening Doubt Batch (4:00 PM – 6:00 PM)", desc: "Biology & Numerical Practice", btn: "Active" }
+      ]
+    };
+
+    function openSection(title) {
+      document.getElementById("homeView").style.display = "none";
+      const subView = document.getElementById("subView");
+      subView.classList.add("active");
+      document.getElementById("subTitle").innerText = title;
+
+      const paidFilterBar = document.getElementById("paidFilterBar");
+      const ncertFilterBar = document.getElementById("ncertFilterBar");
+
+      if (paidFilterBar) paidFilterBar.style.display = "none";
+      if (ncertFilterBar) ncertFilterBar.style.display = "none";
+
+      if (title === "Paid Course") {
+        setActiveNav("navCourses");
+        if (paidFilterBar) paidFilterBar.style.display = "flex";
+        renderPaidCourses(activeCourseFilter);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
+      if (title === "NCERT Book") {
+        setActiveNav(null);
+        if (ncertFilterBar) ncertFilterBar.style.display = "flex";
+        selectedNcertClass = null;
+        selectedNcertSubject = null;
+        renderNcertExplorer();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
+      if (title === "Notifications") {
+        setActiveNav("navChat");
+        renderNotificationsFeed();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
+      if (title === "Social Links") {
+        setActiveNav(null);
+        renderSocialLinksSection();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
+      if (title === "Ask Doubt") setActiveNav("navChat");
+      else if (title === "Help & Support") setActiveNav("navHelp");
+      else setActiveNav(null);
+
+      const container = document.getElementById("subContent");
+      container.className = "items-grid";
+
+      const items = sectionSampleData[title] || [];
+
+      if (items.length === 0) {
+        container.innerHTML = `
+          <div class="item-card" style="grid-column: 1 / -1; justify-content: center; text-align: center; padding: 28px 16px;">
+            <div class="item-info">
+              <h4>No content available</h4>
+              <p>${title} me abhi koi content available nahi hai.</p>
+            </div>
+          </div>
+        `;
+      } else {
+        container.innerHTML = items.map(item => `
+          <div class="item-card">
+            <div class="item-info">
+              <h4>${item.title}</h4>
+              <p>${item.desc}</p>
+            </div>
+            <button class="action-pill">${item.btn}</button>
+          </div>
+        `).join("");
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  </script>
