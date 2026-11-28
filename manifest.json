@@ -1,0 +1,9 @@
+{
+  "name": "Maa Science Classes",
+  "short_name": "MSC App",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#072452"
+}

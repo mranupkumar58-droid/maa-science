@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Maa Science Classes | Student Learning Portal</title>
   <link rel="icon" type="image/png" href="Logo.png">
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#072452">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     /* ================= THEME VARIABLES ================= */
@@ -180,6 +184,61 @@
       background: #EF4444;
       border-radius: 50%;
     }
+    .nav-brand-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.menu-btn {
+  background: transparent;
+  border: none;
+  color: #FFFFFF;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 4px 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-logo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.brand-logo-img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #FFFFFF;
+  display: block;
+}
+
+.brand-logo-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #F59E0B;
+  color: #072452;
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.brand-title {
+  color: #FFFFFF;
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+}
 
     /* ================= SLIDE DRAWER ================= */
     .drawer-overlay {
@@ -1738,6 +1797,20 @@
     .whatsapp-join-btn:hover {
       background: #15803D;
     }
+
+    .app-creator-footer {
+  margin-top: 24px;
+  padding: 14px 16px;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+}
+
+.app-creator-footer strong {
+  color: var(--text-main);
+  font-weight: 700;
+}
   </style>
 </head>
 <body>
@@ -1746,6 +1819,7 @@
   <div id="drawerOverlay" class="drawer-overlay" onclick="toggleDrawer(false)"></div>
   <aside id="sideDrawer" class="drawer">
     <div class="drawer-top">
+      <img src="logo.jpeg" alt="maa-science-classes logo" class="brand-logo-img" />
       <div>
         <h3>Maa Science Classes</h3>
         <p id="drawerStudentSub">Mashrak • Classes 9th – 12th</p>
@@ -1801,7 +1875,7 @@
           <line x1="3" y1="18" x2="21" y2="18"/>
         </svg>
       </button>
-
+      <img src="logo.jpeg" alt="maa-science-classes logo" class="brand-logo-img" />
       <div class="brand-header-text">Maa Science Classes</div>
 
       <select id="classSelect" class="class-select" onchange="updateClassLabel()">
@@ -2175,6 +2249,11 @@
       <span>Help</span>
     </button>
   </nav>
+
+  <footer class="app-creator-footer">
+  Maa Science Classes • Designed &amp; Developed by <strong>Anup Kumar</strong>
+</footer>
+
 
   <script>
     /* ================= DARK / LIGHT MODE ================= */
